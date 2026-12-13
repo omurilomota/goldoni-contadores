@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Goldoni Contadores",
   },
   description:
-    "Escritório de contabilidade em Junqueirópolis/SP com mais de 50 anos de tradição e mais de 500 empresas assessoradas. Contabilidade, fiscal, departamento pessoal, abertura de empresas e assessoria jurídica.",
+    "Escritório de contabilidade em Junqueirópolis/SP. Contabilidade, fiscal, departamento pessoal, abertura de empresas e assessoria jurídica.",
   keywords: [
     "contabilidade em Junqueirópolis",
     "contador Junqueirópolis",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Goldoni Contadores",
     images: [{ url: "/images/hero-escritorio.jpg", width: 1672, height: 941, alt: "Goldoni Contadores" }],
   },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

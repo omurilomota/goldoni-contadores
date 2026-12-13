@@ -4,36 +4,13 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
 import { formatDateBR } from "@/lib/format";
-import { COMPANY, DIFFERENTIALS, POSTS, SERVICES, SITE_URL, STATS, TESTIMONIALS, whatsappUrl } from "@/lib/site";
+import { COMPANY, DIFFERENTIALS, POSTS, SERVICES, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "AccountingService",
-  "@id": `${SITE_URL}/#empresa`,
-  name: COMPANY.name,
-  legalName: COMPANY.legalName,
-  url: SITE_URL,
-  image: `${SITE_URL}/images/hero-escritorio.jpg`,
-  telephone: "+55 18 0000-0104",
-  email: COMPANY.email,
-  taxID: COMPANY.cnpj,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: COMPANY.street,
-    addressLocality: COMPANY.city,
-    addressRegion: COMPANY.state,
-    addressCountry: "BR",
-  },
-  sameAs: [COMPANY.instagram],
-};
 
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
       <section className="relative overflow-hidden bg-navy-950">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-16">
           <div>
@@ -44,7 +21,7 @@ export default function HomePage() {
               Pague menos impostos. Lucre com segurança.
             </h1>
             <p className="mt-4 max-w-lg text-navy-100/90">
-              Planejamento tributário, folha, fiscal e jurídico para 500+ empresas. Proposta em 1 dia útil.
+              Planejamento tributário, folha, fiscal e jurídico em um só lugar. Proposta em 1 dia útil.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -72,16 +49,6 @@ export default function HomePage() {
               sizes="(min-width: 1024px) 560px, 92vw"
               className="object-cover"
             />
-          </div>
-        </div>
-        <div className="border-t border-white/10">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.label} className="px-6 py-5">
-                <p className="font-serif text-3xl font-bold text-gold-300">{s.value}</p>
-                <p className="mt-0.5 text-sm text-navy-100/80">{s.label}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -199,22 +166,6 @@ export default function HomePage() {
                 <h3 className="mt-2 font-semibold text-slate-900">{t}</h3>
                 <p className="mt-1 text-sm text-slate-600">{d}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-50 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl font-bold text-navy-950">Resultados na prática</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.author} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <blockquote className="text-sm leading-relaxed text-slate-800">“{t.quote}”</blockquote>
-                <figcaption className="mt-4 text-xs text-slate-500">
-                  <span className="font-semibold text-slate-900">{t.author}</span> · {t.detail}
-                </figcaption>
-              </figure>
             ))}
           </div>
         </div>

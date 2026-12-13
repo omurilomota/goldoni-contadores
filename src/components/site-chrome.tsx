@@ -16,8 +16,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" aria-label="Goldoni Contadores — início">
+        <Link href="/" aria-label="Goldoni Contadores — início" className="flex items-center gap-2">
           <Logo />
+          <span className="hidden rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:inline-block">
+            Demonstração
+          </span>
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
@@ -81,7 +84,7 @@ export function SiteFooter() {
         <div>
           <Logo light />
           <p className="mt-4 text-sm leading-relaxed text-navy-200/80">
-            {COMPANY.slogan}. Mais de 500 empresas assessoradas em Junqueirópolis e região.
+            {COMPANY.slogan}. Atendimento em Junqueirópolis e região.
           </p>
           <a
             href={COMPANY.instagram}

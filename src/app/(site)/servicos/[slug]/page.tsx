@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
-import { COMPANY, DIFFERENTIALS, SERVICES, SITE_URL, getService, whatsappUrl } from "@/lib/site";
+import { COMPANY, DIFFERENTIALS, SERVICES, getService, whatsappUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -41,40 +41,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = getService(slug);
   if (!service) notFound();
 
-  const url = `${SITE_URL}/servicos/${service.slug}`;
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: service.name,
-      description: service.metaDescription,
-      url,
-      areaServed: { "@type": "City", name: "Junqueirópolis" },
-      provider: { "@id": `${SITE_URL}/#empresa`, "@type": "AccountingService", name: COMPANY.name },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: service.faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: service.name, item: url },
-      ],
-    },
-  ];
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
       <section className="relative overflow-hidden bg-navy-950">
         <div className="bg-grid absolute inset-0" />
         <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-navy-600/40 blur-3xl" />
