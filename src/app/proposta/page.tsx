@@ -77,7 +77,7 @@ export default function PropostaPage() {
           </h1>
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
-              ["500+", "empresas na base"],
+              ["24h", "acesso ao portal"],
               ["0", "site no Google"],
               ["250h", "perdidas / mês"],
               ["1 cliente", "paga a Fase 1"],
