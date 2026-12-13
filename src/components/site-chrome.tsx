@@ -12,22 +12,6 @@ const NAV = [
   { href: "/#contato", label: "Contato" },
 ];
 
-export function DemoBanner() {
-  return (
-    <div className="bg-gold-500 text-navy-950">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-center text-xs font-medium">
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="sparkles" className="h-3.5 w-3.5" />
-          Protótipo · dados ilustrativos.
-        </span>
-        <Link href="/proposta" className="font-bold underline underline-offset-2 hover:no-underline">
-          Ver proposta →
-        </Link>
-      </div>
-    </div>
-  );
-}
-
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
@@ -127,6 +111,7 @@ export function SiteFooter() {
             <li><Link href="/conteudos" className="text-navy-200/90 hover:text-white">Conteúdos e prazos</Link></li>
             <li><Link href="/portal/login" className="text-navy-200/90 hover:text-white">Central Goldoni (área do cliente)</Link></li>
             <li><Link href="/#contato" className="text-navy-200/90 hover:text-white">Solicitar proposta</Link></li>
+            <li><Link href="/proposta" className="text-navy-200/90 hover:text-white">Ver proposta comercial</Link></li>
           </ul>
         </div>
         <div>
@@ -162,7 +147,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-navy-200/70 sm:px-6">
           <p>
-            © {year} {COMPANY.legalName} · CNPJ {COMPANY.cnpj}
+            © {year} {COMPANY.legalName} · CNPJ {COMPANY.cnpj} · Demonstração pública — dados fictícios.
           </p>
           <p>
             <a
