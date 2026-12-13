@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { formatDateBR } from "@/lib/format";
-import { COMPANY, POSTS, SITE_URL, getPost, whatsappUrl } from "@/lib/site";
+import { POSTS, getPost, whatsappUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -28,23 +28,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    inLanguage: "pt-BR",
-    mainEntityOfPage: `${SITE_URL}/conteudos/${post.slug}`,
-    author: { "@type": "Organization", name: COMPANY.name },
-    publisher: { "@type": "Organization", name: COMPANY.name, "@id": `${SITE_URL}/#empresa` },
-  };
-
   const others = POSTS.filter((p) => p.slug !== post.slug);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <Link href="/conteudos" className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-700 hover:text-navy-900">
           <Icon name="arrowLeft" className="h-4 w-4" /> Todos os conteúdos

@@ -7,7 +7,7 @@ export const COMPANY = {
   legalName: "Líder & Goldoni Contadores Ltda",
   cnpj: "00.000.000/0001-00",
   tagline: "Contabilidade & Direito",
-  slogan: "Tradição de mais de 50 anos com visão estratégica",
+  slogan: "Contabilidade e Direito integrados com visão estratégica",
   street: "Rua das Palmeiras, 250",
   district: "Centro",
   city: "Junqueirópolis",
@@ -57,13 +57,13 @@ export const SERVICES: Service[] = [
     icon: "building",
     name: "Contabilidade completa",
     short: "Contábil, fiscal e pessoal em um só lugar, com atendimento no Centro de Junqueirópolis e online.",
-    h1: "Contabilidade em Junqueirópolis com mais de 50 anos de tradição",
+    h1: "Contabilidade em Junqueirópolis e região",
     metaTitle: "Contabilidade em Junqueirópolis/SP | Goldoni Contadores",
     metaDescription:
-      "Escritório de contabilidade em Junqueirópolis/SP há mais de 50 anos. Mais de 500 empresas assessoradas: fiscal, contábil, departamento pessoal e assessoria jurídica.",
+      "Escritório de contabilidade em Junqueirópolis/SP: fiscal, contábil, departamento pessoal e assessoria jurídica para empresas da região.",
     intro: [
       "A Goldoni Contadores atende empresas de Junqueirópolis e de toda a Nova Alta Paulista com contabilidade completa: fiscal, contábil, departamento pessoal e assessoria jurídica empresarial.",
-      "São mais de 500 empresas assessoradas — do comércio do Centro às indústrias e produtores rurais da região. Você é atendido por quem conhece a cidade, com a praticidade de um portal digital para enviar documentos e baixar guias.",
+      "Do comércio do Centro às indústrias e produtores rurais da região, você é atendido por quem conhece a cidade, com a praticidade de um portal digital para enviar documentos e baixar guias.",
     ],
     bullets: [
       "Escrituração contábil e balancetes mensais",
@@ -196,7 +196,7 @@ export const SERVICES: Service[] = [
     slug: "assessoria-fiscal",
     icon: "receipt",
     name: "Fiscal e notas fiscais",
-    short: "Emissor de notas configurado, apuração de impostos e obrigações acessórias sem multas.",
+    short: "Emissor de notas configurado, apuração de impostos e obrigações acessórias com conferência mensal.",
     h1: "Assessoria fiscal e emissão de notas fiscais sem erros",
     metaTitle: "Assessoria fiscal e emissão de notas em Junqueirópolis | Goldoni",
     metaDescription:
@@ -262,13 +262,6 @@ export function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
 }
 
-export const STATS = [
-  { value: "500+", label: "empresas assessoradas" },
-  { value: "50+", label: "anos de história" },
-  { value: "2", label: "áreas integradas: contábil e jurídica" },
-  { value: "24h", label: "de acesso à Central Goldoni" },
-];
-
 export const DIFFERENTIALS = [
   {
     title: "Economia Real de Impostos",
@@ -283,29 +276,8 @@ export const DIFFERENTIALS = [
     text: "Checklist mensal, guias para pagamento e relatórios gerenciais disponíveis a qualquer hora sem depender de horário comercial.",
   },
   {
-    title: "Zero Multas & Alertas Proativos",
-    text: "Monitoramento antecipado de vencimentos e certidões para sua empresa nunca travar financiamentos ou sofrer autuações.",
-  },
-];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Mudei a padaria de regime depois de uma simulação da equipe e a economia já pagou a contabilidade do ano inteiro.",
-    author: "Empresária do setor de alimentação",
-    detail: "Cliente há 12 anos",
-  },
-  {
-    quote:
-      "Antes eu vivia procurando guia no WhatsApp. Agora está tudo no portal, com aviso antes de vencer.",
-    author: "Proprietário de comércio no Centro",
-    detail: "Cliente há 8 anos",
-  },
-  {
-    quote:
-      "Quando precisei de certidões para uma licitação, saiu tudo em dois dias. Isso é ter contador de verdade.",
-    author: "Sócio de transportadora da região",
-    detail: "Cliente há 15 anos",
+    title: "Alertas de vencimento",
+    text: "Avisos sobre vencimentos de guias, obrigações e certidões para você organizar pagamentos e regularizações com antecedência.",
   },
 ];
 
